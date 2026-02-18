@@ -1,0 +1,70 @@
+# configs/config.yaml
+
+dataset:
+  root_dir: "./data"
+  train_split: 0.8
+  val_split: 0.15
+  test_split: 0.05
+  image_size: [512, 512]
+  num_classes: 10
+
+# Map the 16-bit mask values to 0-9 indices
+# Based on your inspection output
+mapping:
+  100: 0    # Trees
+  200: 1    # Lush Bushes
+  300: 2    # Dry Grass
+  500: 3    # Dry Bushes
+  550: 4    # Ground Clutter
+  600: 5    # Flowers
+  700: 6    # Logs
+  800: 7    # Rocks
+  7100: 8   # Landscape
+  10000: 9  # Sky
+
+class_names:
+  0: "Trees"
+  1: "Lush Bushes"
+  2: "Dry Grass"
+  3: "Dry Bushes"
+  4: "Ground Clutter"
+  5: "Flowers"
+  6: "Logs"
+  7: "Rocks"
+  8: "Landscape"
+  9: "Sky"
+
+# Colors for visualization (RGB)
+class_colors:
+  0: [0, 128, 0]      # Trees (Green)
+  1: [0, 255, 0]      # Lush Bushes (Lime)
+  2: [189, 183, 107]  # Dry Grass (Dark Khaki)
+  3: [139, 119, 42]   # Dry Bushes (Brown)
+  4: [160, 82, 45]    # Ground Clutter (Sienna)
+  5: [255, 0, 255]    # Flowers (Magenta)
+  6: [139, 69, 19]    # Logs (SaddleBrown)
+  7: [128, 128, 128]  # Rocks (Gray)
+  8: [210, 180, 140]  # Landscape (Tan)
+  9: [135, 206, 235]  # Sky (SkyBlue)
+
+training:
+  batch_size: 4       # Lowered to fit in GPU memory if needed
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  mixed_precision: true
+
+model:
+  architecture: "DeepLabV3Plus"
+  encoder: "resnet50"       # Good balance of speed/accuracy
+  encoder_weights: "imagenet"
+
+augmentation:
+  random_crop: [512, 512]
+  horizontal_flip: true
+  vertical_flip: false
+  random_rotate: 15
+  color_jitter: true
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]

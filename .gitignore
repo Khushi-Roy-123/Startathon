@@ -1,0 +1,25 @@
+# Ignore Virtual Env
+venv/
+env/
+.env
+
+# Ignore Dataset (Too big for GitHub)
+data/
+Startathon/
+*.zip
+
+# Ignore PyTorch Cache & compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore Outputs (Weights are large)
+outputs/weights/
+outputs/predictions/
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore local huge files
+*.whl
